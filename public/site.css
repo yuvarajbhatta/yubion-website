@@ -78,3 +78,22 @@ footer { border-top: 1px solid var(--line); min-height: 4.5rem; color: var(--mut
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+.contact { align-items: flex-start; gap: 1.5rem 3rem; }
+.contact-form { display: grid; gap: .5rem; flex: 1 1 23rem; max-width: 36rem; min-width: 0; }
+.contact-form label { font-size: .875rem; font-weight: 650; }
+.contact-form label span { color: var(--muted); font-weight: 400; }
+.contact-form input, .contact-form textarea {
+  width: 100%;
+  min-height: 44px;
+  border: 1px solid #aab9ac;
+  border-radius: .35rem;
+  background: #fffefa;
+  color: var(--ink);
+  font: inherit;
+  margin-bottom: .4rem;
+  padding: .6rem .75rem;
+}
+.contact-form textarea { resize: vertical; }
+.contact-form #contact-note { margin-top: 0; font-size: .84rem; }
+.email-link { text-decoration: underline; text-underline-offset: .2em; }

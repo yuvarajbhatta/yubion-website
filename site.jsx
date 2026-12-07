@@ -86,6 +86,29 @@ function Hero() {
   </section>;
 }
 
+function ContactForm() {
+  function composeEmail(event) {
+    event.preventDefault();
+    const fields = new FormData(event.currentTarget);
+    const name = fields.get('name').trim();
+    const subject = fields.get('subject').trim() || 'Yubion inquiry';
+    const message = fields.get('message').trim();
+    const body = 'Name: ' + name + '\r\n\r\n' + message.replace(/\r?\n/g, '\r\n');
+    window.location.href = `mailto:${contact}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  }
+
+  return <form className="contact-form" onSubmit={composeEmail}>
+    <label htmlFor="contact-name">Your name <span>(required)</span></label>
+    <input id="contact-name" name="name" autoComplete="name" required pattern={'.*\\S.*'}/>
+    <label htmlFor="contact-subject">Subject</label>
+    <input id="contact-subject" name="subject"/>
+    <label htmlFor="contact-message">Message</label>
+    <textarea id="contact-message" name="message" rows="5"/>
+    <button className="button" type="submit" aria-describedby="contact-note">Continue to email</button>
+    <p id="contact-note">Opens a draft in your email app so you can send it.</p>
+  </form>;
+}
+
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const menuButton = React.useRef(null);
@@ -138,8 +161,9 @@ function App() {
         </div>
       </section>
       <section className="frame section contact" id="contact">
-        <div><h2>Tell us what you need</h2><p>Share a little about the role or project you’re working on.</p></div>
-        <a className="button" href={`mailto:${contact}`}>{contact}</a>
+        <div><h2>Tell us what you need</h2><p>Share a little about the role or project you’re working on.</p>
+          <p><a className="email-link" href={`mailto:${contact}`}>{contact}</a></p></div>
+        <ContactForm/>
       </section>
     </main>
     <footer className="frame"><span>© {new Date().getFullYear()} Yubion LLC</span><a href="#main">Back to top</a></footer>
