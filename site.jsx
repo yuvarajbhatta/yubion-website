@@ -1,12 +1,90 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 
-const links = [['Services', '#services'], ['Our work', '#work'], ['About', '#about'], ['Contact', '#contact']];
 const services = [
-  ['Custom software', 'Web applications, APIs, and backend systems built around the way your business works.'],
-  ['Integrations & automation', 'Connect your tools, reduce repetitive work, and make data easier to move between systems.'],
-  ['Technology consulting', 'Get help choosing what to build, improving an existing application, or planning a rollout.'],
+  {
+    id: 'staffing', name: 'Staffing', title: 'Technical talent for your next hire',
+    intro: 'Find people who can step into your team and take ownership of the work.',
+    image: 'photo-1581774893192-100d4039eeea', position: 'center 58%',
+    description: 'Find engineering, QA, and technical operations talent for contract, contract-to-hire, or direct hire needs.',
+    details: 'Role definition, candidate sourcing, and interview coordination',
+  },
+  {
+    id: 'consulting', name: 'Consulting', title: 'A clear plan for your next technology project',
+    intro: 'Work through decisions about systems, integrations, and what to build first.',
+    image: 'photo-1522071820081-009f0129c71c', position: 'center 43%',
+    description: 'Get help planning a modernization, connecting existing systems, or deciding which manual processes to automate.',
+    details: 'Technical discovery, architecture, and delivery planning',
+  },
+  {
+    id: 'web', name: 'Web delivery', title: 'Websites and applications, from idea to launch',
+    intro: 'Bring a new site or application into production with one team from start to finish.',
+    image: 'photo-1498050108023-c5249f4df085', position: 'center 52%',
+    description: 'Build a business website, customer portal, or custom web application from scratch, with responsive design and a clear handoff.',
+    details: 'Design, development, testing, and production deployment',
+  },
 ];
+
+const contact = 'yubionllc@gmail.com';
+const motionQuery = '(prefers-reduced-motion: reduce)';
+
+function Hero() {
+  const [active, setActive] = useState(0);
+  const [playing, setPlaying] = useState(() => !window.matchMedia(motionQuery).matches);
+  const [hovered, setHovered] = useState(false);
+  const [focused, setFocused] = useState(false);
+  const [visible, setVisible] = useState(() => !document.hidden);
+  const slide = services[active];
+
+  useEffect(() => {
+    const preference = window.matchMedia(motionQuery);
+    const updateMotion = event => setPlaying(!event.matches);
+    const updateVisibility = () => setVisible(!document.hidden);
+    preference.addEventListener('change', updateMotion);
+    document.addEventListener('visibilitychange', updateVisibility);
+    return () => {
+      preference.removeEventListener('change', updateMotion);
+      document.removeEventListener('visibilitychange', updateVisibility);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!playing || hovered || focused || !visible) return;
+    const timer = window.setTimeout(() => setActive((active + 1) % services.length), 7500);
+    return () => window.clearTimeout(timer);
+  }, [active, playing, hovered, focused, visible]);
+
+  return <section className="hero frame" aria-label="Yubion services carousel"
+    onMouseEnter={() => setHovered(true)} onMouseLeave={() => setHovered(false)}
+    onFocus={() => setFocused(true)}
+    onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false); }}>
+    <div className="scenes" aria-hidden="true">
+      {services.map((service, index) => {
+        const image = width => `https://images.unsplash.com/${service.image}?auto=format&fit=crop&w=${width}&q=82`;
+        return <img key={service.id} className={active === index ? 'current' : ''}
+          src={image(1440)} srcSet={[720, 1440, 2160].map(width => `${image(width)} ${width}w`).join(', ')}
+          sizes="(min-width: 1440px) 1360px, 95vw" alt="" style={{ objectPosition: service.position }}
+          fetchPriority={index === 0 ? 'high' : 'low'} decoding="async"/>;
+      })}
+    </div>
+    <div className="hero-inner">
+      <div className="scene-copy" key={slide.id} aria-live={playing ? 'off' : 'polite'}>
+        <p className="eyebrow">{slide.name}</p>
+        <p className="scene-title">{slide.title}</p>
+        <p className="intro">{slide.intro}</p>
+        <a className="button light" href={`#${slide.id}`}>Explore {slide.name.toLowerCase()}</a>
+      </div>
+      <div className="carousel-controls" aria-label="Slide controls">
+        <div className="slide-buttons" aria-label="Choose a slide">
+          {services.map((service, index) => <button key={service.id} type="button"
+            aria-pressed={active === index} onClick={() => { setActive(index); setPlaying(false); }}>{service.name}</button>)}
+        </div>
+        <button className="play" type="button" onClick={() => setPlaying(!playing)}
+          aria-label={playing ? 'Pause slideshow' : 'Play slideshow'}>{playing ? 'Ⅱ' : '▶'}</button>
+      </div>
+    </div>
+  </section>;
+}
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -23,43 +101,48 @@ function App() {
     <a className="skip" href="#main">Skip to content</a>
     <header onKeyDown={handleEscape}>
       <div className="frame navbar">
-        <a className="brand" href="#home" onClick={() => setMenuOpen(false)}>
-          <img src="./mark.svg" alt="" width="32" height="36"/> Yubion<span>LLC</span>
+        <a className="brand" href="#main" onClick={() => setMenuOpen(false)}>
+          <img src="./mark.svg" alt="" width="29" height="33"/> Yubion<span>LLC</span>
         </a>
-        <button ref={menuButton} className="menu" aria-expanded={menuOpen} aria-controls="navigation" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? 'Close' : 'Menu'}</button>
+        <button ref={menuButton} className="menu" aria-expanded={menuOpen} aria-controls="navigation"
+          onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? 'Close' : 'Menu'}</button>
         <nav id="navigation" className={menuOpen ? 'open' : ''} aria-label="Main navigation">
-          {links.map(([label, href]) => <a key={href} href={href} onClick={() => setMenuOpen(false)}>{label}</a>)}
+          {[['Services', '#services'], ['How we work', '#approach'], ['Contact', '#contact']].map(([label, href]) =>
+            <a key={href} href={href} onClick={() => setMenuOpen(false)}>{label}</a>)}
         </nav>
+        <a className="button header-contact" href="#contact">Let’s talk</a>
       </div>
     </header>
     <main id="main" tabIndex="-1">
-      <section id="home" className="hero frame" aria-labelledby="headline">
-        <div>
-          <p className="eyebrow">Software & technology consulting</p>
-          <h1 id="headline">Software built<br className="desktop-break"/> for <em>your business.</em></h1>
-          <p className="intro">Yubion builds web applications, connects business systems, and helps teams automate work they do by hand.</p>
-          <div className="actions"><a className="primary" href="#services">Explore services</a><a className="secondary" href="#work">See our work</a></div>
-        </div>
-        <div className="art"><img src="./mark.svg" alt="Yubion’s teal and blue YB circuit monogram" width="650" height="720"/></div>
-      </section>
+      <h1 className="visually-hidden">Yubion LLC staffing, consulting, and web development</h1>
+      <Hero/>
       <section className="frame section" id="services">
-        <h2>How we can help</h2>
-        <div className="cards">{services.map(([title, body]) => <article key={title}><h3>{title}</h3><p>{body}</p></article>)}</div>
+        <div className="section-heading">
+          <h2>What we do</h2>
+          <p>Bring us in to fill a role, plan a technology project, or deliver a website or application.</p>
+        </div>
+        <div className="cards">{services.map(service => <article key={service.id} id={service.id}>
+          <h3>{service.name}</h3>
+          <p>{service.description}</p>
+          <p className="details">{service.details}</p>
+        </article>)}</div>
       </section>
-      <section className="frame section split" id="work">
-        <div><p className="eyebrow">Selected work</p><h2>Mero Pasal</h2></div>
-        <div><p>A point of sale platform for retailers in Nepal, with tools for checkout, product catalog management, and inventory.</p><a className="secondary" href="https://meropasal.store">Visit Mero Pasal</a></div>
+      <section className="approach" id="approach">
+        <div className="frame section">
+          <div className="section-heading"><h2>How we work</h2><p>Start with what you need and agree on a scope before work begins.</p></div>
+          <div className="steps">
+            <div><h3>Define the need</h3><p>Share the role, the business problem, or the product you have in mind.</p></div>
+            <div><h3>Agree on a plan</h3><p>We outline the work, who’s responsible, and what a successful handoff looks like.</p></div>
+            <div><h3>Deliver and hand off</h3><p>We coordinate interviews or deliver the agreed project with the information your team needs to take over.</p></div>
+          </div>
+        </div>
       </section>
-      <section className="frame section split" id="about">
-        <h2>About Yubion</h2>
-        <p>Yubion LLC is a Texas software and technology consulting business. We help businesses decide what to build and turn those plans into software their teams can use.</p>
-      </section>
-      <section className="frame section split" id="contact">
-        <h2>Let’s talk</h2>
-        <div><p>Tell us what you’d like to build or improve.</p><a className="secondary" href="mailto:yubionllc@gmail.com">yubionllc@gmail.com</a></div>
+      <section className="frame section contact" id="contact">
+        <div><h2>Tell us what you need</h2><p>Share a little about the role or project you’re working on.</p></div>
+        <a className="button" href={`mailto:${contact}`}>{contact}</a>
       </section>
     </main>
-    <footer className="frame"><span>© {new Date().getFullYear()} Yubion LLC</span><a href="#home">Back to top</a></footer>
+    <footer className="frame"><span>© {new Date().getFullYear()} Yubion LLC</span><a href="#main">Back to top</a></footer>
   </>;
 }
 
