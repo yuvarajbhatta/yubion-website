@@ -1,0 +1,66 @@
+:root {
+  color-scheme: dark;
+  font-family: Inter, system-ui, sans-serif;
+  color: #f3f6ff;
+  background: #071027;
+  --muted: #aebbd4;
+  --accent: #66efd1;
+  --border: #253553;
+  --gutter: clamp(1rem, 5vw, 5rem);
+  --header: 4.125rem;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header) + 1rem); }
+body { margin: 0; }
+a { color: inherit; text-decoration: none; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
+img { display: block; max-width: 100%; height: auto; }
+p { margin: 0; color: var(--muted); line-height: 1.65; }
+h1, h2, h3 { margin: 0; line-height: 1.1; }
+.frame { width: min(calc(100% - 2 * var(--gutter)), 76rem); margin-inline: auto; }
+.skip { position: fixed; z-index: 4; top: .5rem; left: 1rem; padding: .75rem; background: #132344; transform: translateY(-150%); }
+.skip:focus { transform: none; }
+header { position: sticky; top: 0; z-index: 3; border-bottom: 1px solid var(--border); background: #071027ee; backdrop-filter: blur(16px); }
+.navbar, nav, .brand, .actions, footer { display: flex; align-items: center; }
+.navbar { min-height: var(--header); justify-content: space-between; }
+.brand { gap: .55rem; font-weight: 720; }
+.brand span { color: var(--muted); font-size: .75rem; }
+nav { gap: clamp(1rem, 4vw, 2.75rem); }
+nav a, footer a { color: var(--muted); font-size: .875rem; }
+nav a { display: flex; min-height: 44px; align-items: center; }
+nav a:hover, footer a:hover { color: var(--accent); }
+.menu { display: none; }
+.hero { display: grid; grid-template-columns: 1.2fr 1fr; align-items: center; gap: clamp(1.5rem, 5vw, 5rem); padding-block: clamp(2.5rem, 8vw, 7rem); }
+.eyebrow { color: var(--accent); font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; font-weight: 650; margin-bottom: .9rem; }
+h1 { font-size: clamp(2.2rem, 5vw, 4.75rem); letter-spacing: -.065em; }
+h1 em { color: var(--accent); font-style: normal; }
+.intro { margin-top: 1.15rem; max-width: 43ch; }
+.actions { gap: .75rem; margin-top: 1.65rem; flex-wrap: wrap; }
+.primary, .secondary, .menu { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; padding: .65rem .95rem; font: inherit; font-size: .875rem; font-weight: 630; border-radius: .5rem; border: 1px solid var(--border); background: transparent; color: inherit; }
+.menu { display: none; }
+.primary { background: var(--accent); color: #06241e; border-color: transparent; }
+.primary:hover { background: #b5ffe9; }
+.secondary:hover, .menu:hover { border-color: var(--accent); }
+.art { position: relative; display: grid; place-items: center; aspect-ratio: 1.12; padding: 12%; border: 1px solid var(--border); border-radius: 1rem; background: radial-gradient(ellipse at 42% 42%, #103052, transparent 66%), #091631; overflow: hidden; }
+.art img { width: min(100%, 16.5rem); max-height: 100%; object-fit: contain; filter: drop-shadow(0 0 12px #32d9f477); }
+.section { border-top: 1px solid var(--border); padding-block: clamp(2rem, 5vw, 4.5rem); }
+h2 { font-size: clamp(1.6rem, 3vw, 2.5rem); letter-spacing: -.04em; }
+h3 { font-size: 1.05rem; margin-bottom: .7rem; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: .85rem; margin-top: 1.35rem; }
+article { border: 1px solid var(--border); border-radius: .75rem; padding: clamp(1rem, 2.5vw, 1.65rem); background: #0c1831; }
+.split { display: grid; grid-template-columns: 1fr 1.45fr; gap: 1rem 2rem; }
+.split a { margin-top: 1rem; }
+footer { justify-content: space-between; min-height: 4.5rem; border-top: 1px solid var(--border); color: var(--muted); font-size: .875rem; }
+@media (max-width: 48rem) {
+  .hero { grid-template-columns: 1fr 0.65fr; gap: 1.25rem; }
+  .desktop-break { display: none; }
+}
+@media (max-width: 36rem) {
+  .hero, .split { grid-template-columns: 1fr; }
+  .art { aspect-ratio: 2.05; padding: 0; }
+  .art img { width: 30%; }
+  .menu { display: inline-flex; }
+  nav { display: none; }
+  nav.open { display: grid; gap: 0; position: absolute; inset: 100% 0 auto; background: #0c1831; padding: .5rem var(--gutter); border-bottom: 1px solid var(--border); }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
